@@ -27,18 +27,40 @@ public class Parcel {
     private int daysInDepot;
     private boolean collected;
 
-    /**
-     * Creates a parcel, validating every argument. A newly created parcel is
-     * not collected.
-     *
-     * @param id          the parcel ID: 'C' or 'X' followed by 2-3 digits
-     * @param weight      the weight (must be greater than zero)
-     * @param length      the length (must be greater than zero)
-     * @param width       the width (must be greater than zero)
-     * @param height      the height (must be greater than zero)
-     * @param daysInDepot the number of days in the depot (must not be negative)
-     * @throws InvalidParcelDataException if any argument is invalid
-     */
+    public Parcel(String id, double weight, double length, double width,double height, int daysInDepot) throws InvalidParcelDataException 
+        {
+        if (id == null || !ID_PATTERN.matcher(id).matches()) 
+        {
+            throw new InvalidParcelDataException("Invalid parcel ID: " + id);
+        }
+        if (weight <= 0) 
+        {
+            throw new InvalidParcelDataException("Weight must be greater than zero: " + weight);
+        }
+        if (length <= 0) 
+        {
+            throw new InvalidParcelDataException("Length must be greater than zero: " + length);
+        }
+        if (width <= 0)
+        {
+            throw new InvalidParcelDataException("Width must be greater than zero: " + width);
+        }
+        if (height <= 0)
+        {
+            throw new InvalidParcelDataException("Height must be greater than zero: " + height);
+        }
+        if (daysInDepot < 0)
+        {
+            throw new InvalidParcelDataException("Days in depot must not be negative: " + daysInDepot);
+        }
+        this.id = id;
+        this.weight = weight;
+        this.length = length;
+        this.width = width;
+        this.height = height;
+        this.daysInDepot = daysInDepot;
+        this.collected = false;
+
     public Parcel(String id, double weight, double length, double width,
                   double height, int daysInDepot) throws InvalidParcelDataException {
         // TODO: implement this constructor as described in the Javadoc above.
