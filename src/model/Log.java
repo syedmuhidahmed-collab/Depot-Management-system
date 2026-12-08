@@ -41,8 +41,11 @@ public final class Log {
      * @return the one and only Log instance
      */
     public static synchronized Log getInstance() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        
+    	if (instance == null) {
+    	    instance = new Log();
+    	}
+    	return instance; // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -53,15 +56,22 @@ public final class Log {
      * @param message the event to record
      */
     public void logEvent(String message) {
-        // TODO: implement this method as described in the Javadoc above.
+        
+    	String timestamp = LocalDateTime.now().format(TIMESTAMP_FORMAT);
+    	buffer.append("[")
+    	      .append(timestamp)
+    	      .append("] ")
+    	      .append(message)
+    	      .append(System.lineSeparator()
+    	);
     }
 
     /**
      * @return everything recorded in the log so far, as a single String
      */
     public String getLogContents() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        
+        return buffer.toString(); // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -73,7 +83,12 @@ public final class Log {
      * @throws IOException if the file cannot be written
      */
     public void writeToFile(String filePath) throws IOException {
-        // TODO: implement this method as described in the Javadoc above.
+        
+    	try (OutputStreamWriter writer = new OutputStreamWriter(
+    				new FileOutputStream(filePath), StandardCharsets.UTF_8)) {
+    	    	writer.write(getLogContents()
+    	   );
+    	}
     }
 
     /**
@@ -82,6 +97,7 @@ public final class Log {
      * Singleton instance is otherwise shared across the whole JVM.
      */
     public void clear() {
-        // TODO: implement this method as described in the Javadoc above.
+        
+    buffer.setLength(0);
     }
 }
